@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Accordion só com HTML + CSS</title>
+  <style>
+    :root{ color-scheme: light dark; }
+    body{
+      --bg: light-dark(#f6f8fb, #121417);
+      --card: light-dark(#ffffff, #1b1f25);
+      --text: light-dark(#0f172a, #e6e7eb);
+      --muted: light-dark(#475569, #9aa4b2);
+      --border: light-dark(#dfe4ea, #2b3036);
+      --shadow: light-dark(0 2px 10px rgba(2,6,23,.08), 0 2px 10px rgba(0,0,0,.35));
+      margin:0; background:var(--bg); color:var(--text);
+      font: 16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial,sans-serif;
+      display:grid; place-items:center; min-height:100dvh; padding:2rem;
+    }
+    .wrap{ width:min(780px, 92vw); }
+    .lead{ color:var(--muted); margin:.25rem 0 1rem; }
+
+    /* ACCORDION */
+    .accordion{ display:grid; gap:.5rem; }
+    details.accordion-item{
+      background:var(--card); border:1px solid var(--border); border-radius:12px;
+      box-shadow: var(--shadow);
+      overflow:hidden; /* arredonda o conteúdo */
+    }
+
+    /* Cabeçalho */
+    summary{
+      list-style:none; /* remove marcador padrão */
+      display:flex; align-items:center; gap:.75rem;
+      padding:1rem 3rem 1rem 1rem; cursor:pointer; font-weight:600;
+      position:relative; user-select:none;
+    }
+    summary::-webkit-details-marker{ display:none; } /* Safari/Chromium */
+    summary:focus-visible{ outline:2px solid light-dark(#2563eb,#7aa2ff); outline-offset:2px; border-radius:10px; }
+
+    /* Ícone setinha */
+    summary::after{
+      content:"▾"; position:absolute; right:1rem; top:50%; transform: translateY(-50%) rotate(-90deg);
+      transition: transform .2s ease;
+      font-size:1.1rem; line-height:1;
+      color:var(--muted);
+    }
+    details[open] > summary::after{ transform: translateY(-50%) rotate(0deg); }
+
+    /* Corpo: usa ::details-content quando disponível; senão .content */
+    details::details-content{ padding:1rem 1rem 1.25rem; border-top:1px solid var(--border); }
+    details:not([open])::details-content{ display:none; }
+
+    /* Fallback amplo */
+    details > .content{ padding:1rem 1rem 1.25rem; border-top:1px solid var(--border); }
+    details:not([open]) > .content{ display:none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Accordion</h1>
+    <p class="lead">Com <code>&lt;details&gt;</code> e <code>&lt;summary&gt;</code>, sem JavaScript.</p>
+
+    <section class="accordion" aria-label="Lista de itens dobráveis">
+      <details class="accordion-item" open>
+        <summary>Accordion Item #1</summary>
+        <!-- corpo; ::details-content estiliza quando suportado -->
+        <div class="content">
+          <p><strong>Este é o corpo do primeiro item.</strong> Mostra-se por defeito, até o utilizador
+            recolher. O conteúdo pode ter texto, listas ou qualquer HTML.</p>
+          <ul>
+            <li>Sem dependências JS</li>
+            <li>Acessível por teclado</li>
+            <li>Compatível com tema claro/escuro</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="accordion-item">
+        <summary>Accordion Item #2</summary>
+        <div class="content">
+          <p>Conteúdo do segundo item. A aparência é controlada por CSS, incluindo bordas,
+            sombras e o ícone em forma de seta.</p>
+        </div>
+      </details>
+
+      <details class="accordion-item">
+        <summary>Accordion Item #3</summary>
+        <div class="content">
+          <p>Conteúdo do terceiro item. Podes duplicar estes blocos conforme necessário.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

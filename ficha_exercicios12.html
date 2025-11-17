@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exercício 14 — Navbar</title>
+  <style>
+    :root{
+      --font:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+
+      --bg-claro:#e5f0ff;
+      --bg-grad-claro:radial-gradient(circle at top, #eef2ff 0, #e5f0ff 40%, #ffffff 90%);
+      --bg-escuro:#020617;
+      --bg-grad-escuro:radial-gradient(circle at top, #111827 0, #020617 55%);
+
+      --ink-claro:#020617;
+      --ink-escuro:#e5e7eb;
+
+      --muted-claro:#64748b;
+      --muted-escuro:#9ca3af;
+
+      --card-claro:#ffffff80;
+      --card-escuro:#020617cc;
+
+      --line-claro:#cbd5f5;
+      --line-escuro:#1f2937;
+
+      --accent:#2563eb;
+      --accent-soft:#dbeafe40;
+
+      --radius-nav:999px;
+      --shadow-nav:0 14px 40px rgba(15,23,42,.35);
+    }
+
+    @media (prefers-color-scheme: dark){
+      :root{
+        color-scheme: dark;
+      }
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:light-dark(var(--ink-claro), var(--ink-escuro));
+      background:light-dark(var(--bg-grad-claro), var(--bg-grad-escuro));
+    }
+
+    /* ======================
+       NAVBAR — PORTAL UNIVERSITÁRIO
+       ====================== */
+    .navbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      padding-top:.75rem;
+      padding-bottom:.5rem;
+    }
+
+    .navbar.bg-light{ background:transparent; }
+
+    .container-fluid{
+      max-width:1120px;
+      margin-inline:auto;
+      padding-inline:clamp(1rem,3vw,1.5rem);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:.75rem;
+
+      background:light-dark(var(--card-claro), var(--card-escuro));
+      border-radius:1.5rem;
+      border:1px solid light-dark(var(--line-claro), var(--line-escuro));
+      backdrop-filter:blur(16px) saturate(135%);
+      box-shadow:var(--shadow-nav);
+    }
+
+    .navbar-brand{
+      font-weight:800;
+      text-decoration:none;
+      color:inherit;
+      display:inline-flex;
+      align-items:center;
+      gap:.55rem;
+      letter-spacing:.03em;
+    }
+
+    .navbar-brand::before{
+      content:"";
+      width:1.7rem;
+      height:1.7rem;
+      border-radius:.55rem;
+      background:conic-gradient(from 210deg,#1d4ed8,#4f46e5,#16a3b8,#1d4ed8);
+      box-shadow:0 0 0 4px light-dark(#e5edff,#020617);
+    }
+
+    .navbar-brand span.sub{
+      display:block;
+      font-size:.72rem;
+      font-weight:500;
+      color:light-dark(var(--muted-claro), var(--muted-escuro));
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    /* Hambúrguer com <details>/<summary> */
+    .collapse{
+      position:relative;
+      margin-left:auto;
+    }
+
+    .toggler{
+      list-style:none;
+      cursor:pointer;
+      user-select:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:2.5rem;
+      height:2.5rem;
+      border-radius:999px;
+      border:1px solid light-dark(var(--line-claro), var(--line-escuro));
+      background:light-dark(#eef2ff80,#02061780);
+      color:inherit;
+      transition:background .2s ease, box-shadow .2s ease, transform .15s ease;
+    }
+
+    .toggler::-webkit-details-marker{ display:none; }
+
+    .toggler:focus-visible{
+      outline:2px solid #93c5fd;
+      outline-offset:2px;
+    }
+
+    .toggler .bars{
+      width:1.2rem;
+      height:.9rem;
+      position:relative;
+    }
+
+    .toggler .bars::before,
+    .toggler .bars::after,
+    .toggler .bar{
+      content:"";
+      position:absolute;
+      left:0; right:0;
+      height:2px;
+      border-radius:999px;
+      background:currentColor;
+      transition:transform .2s ease, opacity .2s ease, top .2s ease, bottom .2s ease;
+    }
+
+    .toggler .bar{ top:calc(50% - 1px); }
+    .toggler .bars::before{ top:0; }
+    .toggler .bars::after{ bottom:0; }
+
+    .collapse[open] .toggler{
+      background:light-dark(#2563eb,#1d4ed8);
+      color:#ffffff;
+      box-shadow:0 12px 30px rgba(37,99,235,.55);
+      transform:translateY(1px);
+    }
+
+    .collapse[open] .bars::before{
+      top:50%;
+      transform:translateY(-50%) rotate(45deg);
+    }
+    .collapse[open] .bars::after{
+      bottom:auto;
+      top:50%;
+      transform:translateY(-50%) rotate(-45deg);
+    }
+    .collapse[open] .bar{
+      opacity:0;
+    }
+
+    /* Menu */
+    .navbar-nav{
+      display:grid;
+      gap:.25rem;
+      position:absolute;
+      right:0;
+      top:calc(100% + .6rem);
+      min-width:240px;
+      padding:.4rem;
+      background:light-dark(var(--card-claro), var(--card-escuro));
+      border-radius:1.1rem;
+      border:1px solid light-dark(var(--line-claro), var(--line-escuro));
+      box-shadow:0 20px 40px rgba(15,23,42,.28);
+    }
+
+    .nav-link{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:.5rem;
+      padding:.55rem .7rem;
+      border-radius:.7rem;
+      color:inherit;
+      text-decoration:none;
+      font-weight:600;
+      font-size:.9rem;
+      transition:background .2s ease, color .2s ease, transform .12s ease;
+    }
+
+    .nav-link span.label{
+      display:inline-flex;
+      align-items:center;
+      gap:.35rem;
+    }
+
+    .nav-link:hover{
+      background:light-dark(var(--accent-soft), #020617);
+      transform:translateY(-1px);
+    }
+
+    .nav-link.active,
+    .nav-link[aria-current="page"]{
+      background:linear-gradient(135deg,#2563eb,#4f46e5);
+      color:#ffffff;
+      box-shadow:0 8px 22px rgba(37,99,235,.55);
+    }
+
+    .nav-link.disabled{
+      color:light-dark(var(--muted-claro), var(--muted-escuro));
+      pointer-events:none;
+      opacity:.6;
+    }
+
+    .nav-link-badge{
+      font-size:.7rem;
+      padding:.1rem .55rem;
+      border-radius:999px;
+      background:light-dark(#eef2ff,#020617);
+      color:light-dark(#1e3a8a,#e5e7eb);
+      font-weight:600;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    /* ===== Layout desktop ===== */
+    @media (min-width: 840px){
+      .collapse{ display:contents; }
+      .toggler{ display:none; }
+
+      .navbar-nav{
+        position:static;
+        display:flex;
+        align-items:center;
+        gap:.25rem;
+        padding:0;
+        border:none;
+        box-shadow:none;
+        background:transparent;
+        min-width:unset;
+      }
+
+      .nav-link{
+        padding:.5rem .9rem;
+      }
+    }
+
+    /* Conteúdo de demonstração da página */
+    .page{
+      max-width:1120px;
+      margin:2.25rem auto;
+      padding-inline:clamp(1rem,3vw,1.5rem);
+      color:light-dark(var(--muted-claro), var(--muted-escuro));
+      line-height:1.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar bg-light" aria-label="Barra de navegação principal">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        Universidade
+        <span class="sub">Portal Académico</span>
+      </a>
+
+      <details class="collapse">
+        <summary class="toggler" aria-label="Abrir menu">
+          <span class="bars"><span class="bar"></span></span>
+        </summary>
+        <div class="navbar-nav" role="menubar">
+          <a class="nav-link active" aria-current="page" role="menuitem" href="#">
+            <span class="label">Início</span>
+          </a>
+          <a class="nav-link" role="menuitem" href="#">
+            <span class="label">Cursos</span>
+          </a>
+          <a class="nav-link" role="menuitem" href="#">
+            <span class="label">Serviços</span>
+            <span class="nav-link-badge">Aluno</span>
+          </a>
+          <a class="nav-link disabled" aria-disabled="true" tabindex="-1">
+            <span class="label">Brevemente</span>
+          </a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <!-- Conteúdo apenas para ver a navbar em contexto -->
+  <main class="page">
+    <p>Barra de navegação responsiva sem JavaScript, adequada a um portal universitário. Em ecrãs pequenos, o menu abre com o ícone de hambúrguer; em ecrãs largos, as ligações ficam alinhadas à direita.</p>
+    <p>Inclui estado ativo, ligações desativadas, foco acessível e suporte para modo escuro.</p>
+  </main>
+</body>
+</html>

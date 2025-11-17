@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exercício 12 — Listas</title>
+  <style>
+    :root{
+      --font: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --ink:#0b1220;
+      --muted:#6b7280;
+      --accent:#0d6efd;
+      --ok:#16a34a;
+      --warn:#f59e0b;
+      --danger:#dc2626;
+      --outline:#e5e7eb;
+      --radius:.8rem;
+      --shadow:0 12px 36px rgba(0,0,0,.08);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0b1220; --card:#0f172a; --ink:#e5e7eb; --muted:#a1a1aa; --outline:#334155;
+      }
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:var(--bg);
+      color:var(--ink);
+      display:grid;
+      place-items:start;
+      padding:1.25rem;
+    }
+
+    .wrap{
+      width:min(1100px,100%);
+      margin-inline:auto;
+      display:grid;
+      gap:1rem;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--outline);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:1.25rem clamp(1rem,2vw,1.6rem);
+    }
+
+    h1{ margin:.25rem 0 1rem; font-size:1.25rem; }
+    h2{ margin:0 0 .75rem; font-size:1.05rem; color:var(--muted); }
+
+    /* ================
+       Listas base
+       ================ */
+    ul,ol{ padding-left:1.5rem; margin:0; }
+    li{ margin:.35rem 0; }
+
+    /* =========================
+       1) UL com marcadores custom
+       ========================= */
+    .ul-custom{ list-style:none; padding:0; }
+    .ul-custom li{
+      position:relative; padding-left:1.6rem;
+    }
+    .ul-custom li::before{
+      content:""; position:absolute; left:0; top:.55rem;
+      width:.7rem; height:.7rem; border-radius:999px;
+      background:var(--accent);
+      box-shadow:0 0 0 3px color-mix(in oklab, var(--accent) 25%, transparent);
+    }
+    .ul-custom .ok::before{ background:var(--ok); box-shadow:0 0 0 3px color-mix(in oklab, var(--ok) 25%, transparent); }
+    .ul-custom .warn::before{ background:var(--warn); box-shadow:0 0 0 3px color-mix(in oklab, var(--warn) 25%, transparent); }
+    .ul-custom .danger::before{ background:var(--danger); box-shadow:0 0 0 3px color-mix(in oklab, var(--danger) 25%, transparent); }
+
+    /* =========================
+       2) OL com counters e subtítulos
+       ========================= */
+    .ol-steps{
+      list-style:none; padding:0; counter-reset: step;
+      display:grid; gap:.75rem;
+    }
+    .ol-steps > li{
+      counter-increment: step;
+      display:grid; grid-template-columns:auto 1fr; gap:.75rem; align-items:start;
+      background:color-mix(in oklab, var(--card) 90%, var(--outline));
+      border:1px solid var(--outline);
+      border-radius:.75rem; padding:.75rem;
+    }
+    .ol-steps > li::before{
+      content: counter(step);
+      width:2rem; height:2rem; display:grid; place-items:center;
+      border-radius:999px; font-weight:700;
+      background:var(--accent); color:#fff;
+    }
+    .ol-steps small{ color:var(--muted); display:block; }
+
+    /* =========================
+       3) DL (descrições)
+       ========================= */
+    dl{ display:grid; grid-template-columns: 1fr 2fr; gap:.5rem 1rem; margin:0; }
+    dt{ font-weight:700; }
+    dd{ margin:0; color:var(--muted); }
+
+    @media (max-width: 640px){
+      dl{ grid-template-columns: 1fr; }
+    }
+
+    /* =========================
+       4) Checklist
+       ========================= */
+    .checklist{ list-style:none; padding:0; }
+    .checklist li{
+      display:grid; grid-template-columns:auto 1fr auto; gap:.65rem; align-items:center;
+      border:1px solid var(--outline); border-radius:.6rem; padding:.55rem .7rem;
+    }
+    .tick{
+      width:1.15rem; height:1.15rem; border-radius:.25rem; border:2px solid var(--outline);
+      display:grid; place-items:center; font-size:.9rem; color:transparent;
+    }
+    .done .tick{ background:var(--ok); border-color:var(--ok); color:#fff; }
+    .todo .tick{ background:#fff; }
+    .label-muted{ color:var(--muted); font-size:.9rem; }
+
+    /* =========================
+       5) Media list (avatar + meta)
+       ========================= */
+    .media{ list-style:none; padding:0; margin:0; display:grid; gap:.65rem; }
+    .media li{ display:grid; grid-template-columns:auto 1fr auto; gap:.75rem; align-items:center; }
+    .avatar{
+      width:42px; height:42px; border-radius:999px; object-fit:cover; background:#ddd;
+      border:2px solid color-mix(in oklab, #fff 75%, transparent);
+    }
+    .meta small{ color:var(--muted); display:block; }
+    .badge{
+      font:inherit; font-weight:700; font-size:.85rem; line-height:1;
+      color:#fff; background:var(--accent);
+      padding:.25rem .5rem; border-radius:999px;
+    }
+
+    /* =========================
+       6) Lista em colunas responsivas
+       ========================= */
+    .columns{
+      list-style:disc inside; margin:0; padding:0;
+      columns: 2 280px; column-gap:1.25rem;
+    }
+    .columns li{ break-inside:avoid; padding:.2rem 0; }
+
+    /* utilitários */
+    .muted{ color:var(--muted); font-size:.92rem; }
+    .grid-2{ display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    @media (max-width:900px){ .grid-2{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap" aria-labelledby="titulo">
+    <h1 id="titulo">Exercício 12 — Listas</h1>
+
+    <section class="card">
+      <h2>1) UL com marcadores personalizados</h2>
+      <ul class="ul-custom" aria-label="estado de tarefas">
+        <li class="ok"><strong>Autenticação</strong> concluída <span class="muted">— testes e documentação</span></li>
+        <li class="warn"><strong>Painel</strong> em revisão <span class="muted">— pendente de acessibilidade</span></li>
+        <li class="danger"><strong>Pagamentos</strong> bloqueado <span class="muted">— aguarda credenciais</span></li>
+        <li><strong>Relatórios</strong> backlog <span class="muted">— estimado para próxima sprint</span></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2) OL com passos e subtítulos</h2>
+      <ol class="ol-steps">
+        <li>
+          <div>
+            <div><strong>Recolher requisitos</strong></div>
+            <small>Entrevistas, casos de uso e riscos</small>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div><strong>Desenhar arquitetura</strong></div>
+            <small>Domínios, limites e integrações</small>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div><strong>Implementar MVP</strong></div>
+            <small>Critérios de aceitação e métricas</small>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div><strong>Validar e iterar</strong></div>
+            <small>Testes de usabilidade e monitorização</small>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card grid-2">
+      <div>
+        <h2>3) DL — Termos e descrições</h2>
+        <dl>
+          <dt>API Base URL</dt>
+          <dd>https://api.exemplo.dev/v1</dd>
+          <dt>Limite de requests</dt>
+          <dd>100/min por token</dd>
+          <dt>Autenticação</dt>
+          <dd>Bearer token com expiração de 60 minutos</dd>
+          <dt>Suporte</dt>
+          <dd>dias úteis, 9h–18h (WET)</dd>
+        </dl>
+      </div>
+      <div>
+        <h2>4) Checklist</h2>
+        <ul class="checklist" aria-label="Checklist de release">
+          <li class="done">
+            <span class="tick">✓</span>
+            <div>
+              <div><strong>Changelog</strong></div>
+              <div class="label-muted">Notas de versão publicadas</div>
+            </div>
+            <span class="badge" style="background:var(--ok)">OK</span>
+          </li>
+          <li class="todo">
+            <span class="tick">✓</span>
+            <div>
+              <div><strong>Backups</strong></div>
+              <div class="label-muted">Snapshot antes do deploy</div>
+            </div>
+            <span class="badge" style="background:var(--warn)">Pendente</span>
+          </li>
+          <li class="todo">
+            <span class="tick">✓</span>
+            <div>
+              <div><strong>Rollback</strong></div>
+              <div class="label-muted">Plano testado em staging</div>
+            </div>
+            <span class="badge" style="background:var(--warn)">Pendente</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5) Media list</h2>
+      <ul class="media" aria-label="equipa">
+        <li>
+          <img class="avatar" src="https://picsum.photos/seed/a1/96" alt="Foto de Ana Martins" />
+          <div class="meta">
+            <strong>Ana Martins</strong>
+            <small>Product Manager</small>
+          </div>
+          <span class="badge">Lead</span>
+        </li>
+        <li>
+          <img class="avatar" src="https://picsum.photos/seed/a2/96" alt="Foto de João Reis" />
+          <div class="meta">
+            <strong>João Reis</strong>
+            <small>Front-end</small>
+          </div>
+          <span class="badge" style="background:var(--ok)">Disponível</span>
+        </li>
+        <li>
+          <img class="avatar" src="https://picsum.photos/seed/a3/96" alt="Foto de Sofia Lima" />
+          <div class="meta">
+            <strong>Sofia Lima</strong>
+            <small>Back-end</small>
+          </div>
+          <span class="badge" style="background:var(--danger)">Ocupada</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>6) Lista em colunas responsivas</h2>
+      <p class="muted" style="margin-top:-.25rem">Distribuição automática por colunas quando há espaço.</p>
+      <ul class="columns" aria-label="itens">
+        <li>Autenticação</li>
+        <li>Autorização</li>
+        <li>Gestão de utilizadores</li>
+        <li>Perfis e permissões</li>
+        <li>Logs e auditoria</li>
+        <li>Relatórios</li>
+        <li>Pagamentos</li>
+        <li>Notificações</li>
+        <li>Exportações</li>
+        <li>Webhooks</li>
+        <li>Configurações</li>
+        <li>Ajuda e suporte</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

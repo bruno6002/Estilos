@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exercício 8 — Buttons</title>
+  <style>
+    :root{
+      --font:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --text:#0b1220;
+      --muted:#6b7280;
+      --ring: 0 0 0 3px color-mix(in oklab, var(--accent, #0d6efd) 25%, transparent);
+
+      --primary:#0d6efd;
+      --primary-ink:#ffffff;
+
+      --secondary:#e5e7eb;
+      --secondary-ink:#0b1220;
+
+      --success:#16a34a;
+      --success-ink:#ffffff;
+
+      --danger:#dc2626;
+      --danger-ink:#ffffff;
+
+      --warning:#f59e0b;
+      --warning-ink:#0b1220;
+
+      --ghost:#0000000f;
+      --outline:#d1d5db;
+      --radius:.6rem;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --pad-y:.6rem; --pad-x:1rem;
+    }
+
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0b1220;
+        --card:#0f172a;
+        --text:#e5e7eb;
+        --muted:#a1a1aa;
+        --secondary:#1f2937;
+        --secondary-ink:#e5e7eb;
+        --outline:#334155;
+        --ghost:#ffffff12;
+      }
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:var(--bg);
+      display:grid;
+      place-items:center;
+      padding:2rem;
+    }
+
+    .container{
+      background:var(--card);
+      width:min(1100px,100%);
+      border-radius:1rem;
+      box-shadow:var(--shadow);
+      padding:1.25rem clamp(1rem,2vw,1.5rem);
+    }
+
+    h1{ margin:.25rem 0 1rem; font-size:1.25rem; }
+    h2{ margin:1.25rem 0 .75rem; font-size:1rem; color:var(--muted); font-weight:600; }
+
+    /* =========================
+       COMPONENTE: BUTTON
+       ========================= */
+    .btn{
+      --bgc: var(--secondary);
+      --ink: var(--secondary-ink);
+      --bdr: transparent;
+      user-select:none;
+      display:inline-grid;
+      grid-auto-flow:column;
+      align-items:center;
+      gap:.5rem;
+      padding:var(--pad-y) var(--pad-x);
+      border:1px solid var(--bdr);
+      border-radius:var(--radius);
+      background:var(--bgc);
+      color:var(--ink);
+      font-weight:600;
+      font-size:.95rem;
+      line-height:1;
+      text-decoration:none;
+      cursor:pointer;
+      transition: transform .06s ease, box-shadow .06s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+      outline:0;
+    }
+    .btn:where(:hover){ transform: translateY(-1px); }
+    .btn:where(:active){ transform: translateY(0); }
+    .btn:focus-visible{ box-shadow: var(--ring); }
+
+    /* Variantes */
+    .btn-primary{ --bgc:var(--primary); --ink:var(--primary-ink); }
+    .btn-success{ --bgc:var(--success); --ink:var(--success-ink); }
+    .btn-danger{ --bgc:var(--danger); --ink:var(--danger-ink); }
+    .btn-warning{ --bgc:var(--warning); --ink:var(--warning-ink); }
+
+    .btn-outline{
+      --bgc:transparent;
+      --ink:var(--text);
+      --bdr:var(--outline);
+    }
+    .btn-ghost{
+      --bgc:var(--ghost);
+      --ink:var(--text);
+      --bdr:transparent;
+    }
+    .btn-link{
+      --bgc:transparent;
+      --ink:var(--primary);
+      --bdr:transparent;
+      padding:.25rem 0;
+      font-weight:600;
+    }
+    .btn-link:hover{ text-decoration:underline; transform:none; }
+
+    /* Tamanhos */
+    .btn-sm{ padding:.45rem .75rem; font-size:.85rem; border-radius:.5rem; }
+    .btn-lg{ padding:.85rem 1.15rem; font-size:1.05rem; border-radius:.75rem; }
+    .btn-block{ display:flex; justify-content:center; width:100%; }
+
+    /* Estado: desativado */
+    .btn:disabled,
+    .btn[aria-disabled="true"]{
+      opacity:.6;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    /* Estado: loading sem JS */
+    .btn[data-loading="true"]{
+      position:relative;
+      pointer-events:none;
+      opacity:.9;
+    }
+    .btn[data-loading="true"] .label{ visibility:hidden; }
+    .btn[data-loading="true"]::after{
+      content:"";
+      width:1em;height:1em;
+      aspect-ratio:1/1;
+      border:2px solid currentColor;
+      border-right-color:transparent;
+      border-radius:999px;
+      display:inline-block;
+      position:absolute;
+      inset:0;
+      margin:auto;
+      animation:spin .8s linear infinite;
+    }
+    @keyframes spin{ to{ transform:rotate(360deg); } }
+
+    /* Botões com ícones */
+    .btn .icon{
+      width:1.1em;height:1.1em; display:inline-block; flex:0 0 auto;
+    }
+    .btn.icon-only{ padding:.6rem; }
+    .btn.icon-only .label{ display:none; }
+
+    /* Grupos */
+    .btn-group{
+      display:inline-flex;
+      flex-wrap:wrap;
+      gap:.5rem;
+    }
+    .toolbar{
+      display:flex; flex-wrap:wrap; gap:.5rem;
+      background:color-mix(in oklab, var(--ghost) 50%, transparent);
+      border:1px solid var(--outline);
+      border-radius:.75rem;
+      padding:.5rem;
+    }
+
+    /* Tabela de demonstração */
+    .demo-row{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+    .demo-card{
+      border:1px solid var(--outline);
+      border-radius:.75rem;
+      padding:1rem;
+      background:color-mix(in oklab, var(--card) 92%, var(--ghost));
+    }
+    .muted{ color:var(--muted); font-size:.9rem; }
+
+    /* Acessibilidade: espaçamento de foco para ícones-only */
+    .btn.icon-only:focus-visible{ box-shadow: var(--ring); }
+
+    /* Reduzir movimento se necessário */
+    @media (prefers-reduced-motion: reduce){
+      .btn{ transition:none; }
+      .btn:hover, .btn:active{ transform:none; }
+      .btn[data-loading="true"]::after{ animation:spin 1.6s linear infinite; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" aria-labelledby="titulo">
+    <h1 id="titulo">Exercício 8 — Buttons</h1>
+
+    <section class="demo-card" aria-labelledby="vrs">
+      <h2 id="vrs">Variantes</h2>
+      <div class="btn-group" role="group" aria-label="variantes">
+        <button class="btn btn-primary"><span class="label">Primário</span></button>
+        <button class="btn btn-outline"><span class="label">Outline</span></button>
+        <button class="btn btn-ghost"><span class="label">Ghost</span></button>
+        <button class="btn btn-success"><span class="label">Sucesso</span></button>
+        <button class="btn btn-warning"><span class="label">Aviso</span></button>
+        <button class="btn btn-danger"><span class="label">Perigo</span></button>
+        <a href="#" class="btn btn-link">Link</a>
+      </div>
+      <p class="muted" style="margin-top:.5rem">Todas respeitam preferências de cor do sistema e têm foco visível.</p>
+    </section>
+
+    <section class="demo-card" aria-labelledby="szs">
+      <h2 id="szs">Tamanhos e estado desativado</h2>
+      <div class="demo-row">
+        <button class="btn btn-primary btn-sm">Pequeno</button>
+        <button class="btn btn-primary">Médio</button>
+        <button class="btn btn-primary btn-lg">Grande</button>
+        <button class="btn btn-outline btn-lg" disabled>Desativado</button>
+        <button class="btn btn-success btn-block" style="max-width:360px">Largura total</button>
+      </div>
+    </section>
+
+    <section class="demo-card" aria-labelledby="ico">
+      <h2 id="ico">Com ícones</h2>
+      <div class="demo-row">
+        <button class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 1-7.07 2.93A10 10 0 0 1 12 2Zm1 5h-2v6l5 3 .9-1.45L13 12.2V7Z"/></svg>
+          <span class="label">Guardar</span>
+        </button>
+        <button class="btn btn-outline">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5.69 17.66 11.3l-1.41 1.42L13 9.5V20h-2V9.5l-3.25 3.22-1.41-1.41L12 5.69Z"/></svg>
+          <span class="label">Upload</span>
+        </button>
+        <button class="btn btn-danger">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 7h12l-1 12H7L6 7Zm3-3h6l1 2H8l1-2Z"/></svg>
+          <span class="label">Eliminar</span>
+        </button>
+        <button class="btn btn-ghost icon-only" aria-label="Pesquisar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 1 5.29 14L20 20.7 18.6 22l-4.7-4.71A8 8 0 0 1 10 2Zm0 2a6 6 0 1 0 0 12A6 6 0 0 0 10 4Z"/></svg>
+        </button>
+      </div>
+      <p class="muted" style="margin-top:.5rem">Ícones em SVG usam <code>currentColor</code>. Botão “icon-only” tem rótulo via <code>aria-label</code>.</p>
+    </section>
+
+    <section class="demo-card" aria-labelledby="ldg">
+      <h2 id="ldg">Estado “loading” sem JS</h2>
+      <div class="demo-row">
+        <button class="btn btn-primary" data-loading="true"><span class="label">A processar</span></button>
+        <button class="btn btn-outline" data-loading="true"><span class="label">A carregar</span></button>
+        <button class="btn btn-success btn-sm" data-loading="true"><span class="label">OK</span></button>
+      </div>
+      <p class="muted" style="margin-top:.5rem">O spinner é gerado com <code>::after</code> e animação CSS.</p>
+    </section>
+
+    <section class="demo-card" aria-labelledby="grp">
+      <h2 id="grp">Grupos e toolbar</h2>
+      <div class="toolbar" role="toolbar" aria-label="Ações de edição">
+        <button class="btn btn-outline btn-sm" aria-label="Negrito">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h6a4 4 0 0 1 0 8H7V5Zm0 10h7a4 4 0 0 1 0 8H7v-8Z"/></svg>
+          <span class="label">N</span>
+        </button>
+        <button class="btn btn-outline btn-sm" aria-label="Itálico">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4h10v2h-4.76l-5.1 12H16v2H6v-2h4.76l5.1-12H10V4Z"/></svg>
+          <span class="label">I</span>
+        </button>
+        <button class="btn btn-outline btn-sm" aria-label="Sublinhar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 20h12v2H6v-2ZM7 4h2v7a3 3 0 1 0 6 0V4h2v7a5 5 0 1 1-10 0V4Z"/></svg>
+          <span class="label">U</span>
+        </button>
+        <span aria-hidden="true" style="width:1px;height:1.75rem;background:var(--outline);align-self:center;"></span>
+        <button class="btn btn-primary btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.5 16.5-5-5L6 10l3.5 3.5L18 5l1.5 1.5-10 10Z"/></svg>
+          <span class="label">Aplicar</span>
+        </button>
+        <button class="btn btn-ghost btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m19 6-7 7-7-7h14ZM5 18h14v-2H5v2Z"/></svg>
+          <span class="label">Mais</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="demo-card" aria-labelledby="lnk">
+      <h2 id="lnk">Botão vs. Link estilizado</h2>
+      <div class="demo-row">
+        <button class="btn btn-danger">Ação destrutiva</button>
+        <a class="btn btn-link" href="#">Navegar para detalhes</a>
+      </div>
+      <p class="muted" style="margin-top:.5rem">Use <code>&lt;button&gt;</code> para ações na página. Use <code>&lt;a&gt;</code> para navegação.</p>
+    </section>
+
+  </main>
+</body>
+</html>

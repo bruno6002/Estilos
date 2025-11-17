@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alerts com ícone só com HTML + CSS</title>
+  <style>
+    :root { color-scheme: light dark; }
+
+    body{
+      --bg: light-dark(#f6f8fb, #121417);
+      --text: light-dark(#0f172a, #e6e7eb);
+      margin:0; background:var(--bg); color:var(--text);
+      font: 16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial,sans-serif;
+      display:grid; place-items:start center; min-height:100dvh; padding:2rem;
+    }
+    main{ width:min(900px,92vw); }
+
+    /* Base do alerta */
+    .alert{
+      display:flex; align-items:flex-start; gap:.75rem;
+      padding:.75rem 1rem; border-radius:.5rem; border:1px solid transparent;
+      background:#eef; color:#113; /* será sobrescrito por as classes */
+    }
+    .alert svg{
+      flex:0 0 auto; inline-size:1.125rem; block-size:1.125rem; margin-top:.125rem;
+    }
+    .stack{ display:grid; gap:.75rem; }
+
+    /* Paletas por tipo */
+    .alert-info{
+      background: light-dark(#e7f1ff,#132035);
+      border-color: light-dark(#bcd7ff,#22314a);
+      color: light-dark(#0b3a82,#cfe1ff);
+      --icon: currentColor;
+    }
+    .alert-success{
+      background: light-dark(#e8f5e9,#0f2918);
+      border-color: light-dark(#c6e6c9,#214530);
+      color: light-dark(#1b5e20,#c9f2d5);
+      --icon: currentColor;
+    }
+    .alert-warning{
+      background: light-dark(#fff8e1,#2d2307);
+      border-color: light-dark(#ffe3a3,#5a4710);
+      color: light-dark(#8a6d00,#ffe2a6);
+      --icon: currentColor;
+    }
+    .alert-danger{
+      background: light-dark(#fde7ea,#2a0f13);
+      border-color: light-dark(#f7b6c0,#5a1e27);
+      color: light-dark(#8f1d2b,#ffcad3);
+      --icon: currentColor;
+    }
+
+    /* Tipografia opcional */
+    .alert b{ font-weight:600; }
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  </style>
+</head>
+<body>
+  <!-- Sprite de ícones reutilizável -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="info-fill" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16Zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287ZM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
+    </symbol>
+    <symbol id="check-circle" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14Zm3.146-9.854-.707-.707L6.5 8.378 5.06 6.94l-.707.707L6.5 9.793l4.646-4.647Z"/>
+    </symbol>
+    <symbol id="warning" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M7.938 2.016a1 1 0 0 1 1.124.0l6.857 10.8A1 1 0 0 1 15.999 14H.001a1 1 0 0 1-.92-1.184l6.857-10.8ZM8 5.5a.75.75 0 0 0-.75.75v3a.75.75 0 0 0 1.5 0v-3A.75.75 0 0 0 8 5.5Zm0 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/>
+    </symbol>
+    <symbol id="danger" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1Zm2.146 9.854.708-.708L8.707 8l2.147-2.146-.708-.708L8 7.293 5.854 5.146l-.708.708L7.293 8l-2.147 2.146.708.708L8 8.707l2.146 2.147Z"/>
+    </symbol>
+  </svg>
+
+  <main class="stack" aria-label="Exemplos de alertas">
+    <div class="alert alert-info" role="alert">
+      <svg role="img" aria-label="Informação"><use href="#info-fill"/></svg>
+      <div>Um exemplo de alerta <b>informativo</b> com ícone.</div>
+    </div>
+
+    <div class="alert alert-success" role="alert">
+      <svg role="img" aria-label="Sucesso"><use href="#check-circle"/></svg>
+      <div>Um exemplo de alerta de <b>sucesso</b> com ícone.</div>
+    </div>
+
+    <div class="alert alert-warning" role="alert" aria-live="polite">
+      <svg role="img" aria-label="Aviso"><use href="#warning"/></svg>
+      <div>Um exemplo de alerta de <b>aviso</b> com ícone.</div>
+    </div>
+
+    <div class="alert alert-danger" role="alert" aria-live="assertive">
+      <svg role="img" aria-label="Perigo"><use href="#danger"/></svg>
+      <div>Um exemplo de alerta de <b>perigo</b> com ícone.</div>
+    </div>
+  </main>
+</body>
+</html>

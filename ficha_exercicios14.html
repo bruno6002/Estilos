@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exercício 16 — Pagination</title>
+  <style>
+    :root{
+      --font:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+
+      --bg-claro:#e5f0ff;
+      --bg-grad-claro:radial-gradient(circle at top, #eef2ff 0, #e5f0ff 40%, #ffffff 90%);
+      --bg-escuro:#020617;
+      --bg-grad-escuro:radial-gradient(circle at top, #111827 0, #020617 55%);
+
+      --card-claro:#ffffff;
+      --card-escuro:#020617;
+      --ink-claro:#020617;
+      --ink-escuro:#e5e7eb;
+      --muted-claro:#64748b;
+      --muted-escuro:#9ca3af;
+      --line-claro:#e2e8f0;
+      --line-escuro:#1f2937;
+
+      --accent:#2563eb;
+      --accent-soft:#dbeafe40;
+
+      --radius-card:18px;
+      --shadow-card:0 20px 60px rgba(15,23,42,.22);
+
+      --radius-pill:999px;
+    }
+
+    @media (prefers-color-scheme: dark){
+      :root{
+        color-scheme: dark;
+      }
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      background:light-dark(var(--bg-grad-claro), var(--bg-grad-escuro));
+      color:light-dark(var(--ink-claro), var(--ink-escuro));
+      font-family:var(--font);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:1.75rem 1.25rem;
+    }
+
+    .wrap{
+      width:min(980px,100%);
+      background:light-dark(var(--card-claro), var(--card-escuro));
+      border-radius:var(--radius-card);
+      border:1px solid light-dark(var(--line-claro), var(--line-escuro));
+      box-shadow:var(--shadow-card);
+      padding:1.75rem clamp(1.2rem, 2.5vw, 2.25rem);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .wrap::before{
+      content:"";
+      position:absolute;
+      inset-inline:0;
+      top:0;
+      height:4px;
+      background:linear-gradient(90deg,#1d4ed8,#4f46e5,#14b8a6);
+    }
+
+    h1{
+      margin:.15rem 0 1rem;
+      font-size:1.35rem;
+      letter-spacing:.02em;
+    }
+
+    .muted{
+      color:light-dark(var(--muted-claro), var(--muted-escuro));
+      font-size:.95rem;
+    }
+
+    .card{
+      border-radius:1rem;
+      border:1px solid light-dark(var(--line-claro), var(--line-escuro));
+      padding:1rem 1.1rem 1.1rem;
+      background:light-dark(#f9fafb,#020617);
+      background:linear-gradient(
+        145deg,
+        light-dark(#f9fafb,#020617),
+        light-dark(#eef2ff,#020617)
+      );
+      margin-top:.75rem;
+    }
+
+    .card:first-of-type{
+      margin-top:0;
+    }
+
+    .card h2{
+      margin:0 0 .75rem;
+      font-size:1rem;
+      font-weight:600;
+      color:light-dark(var(--muted-claro), var(--muted-escuro));
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    /* ======================
+       Pagination component
+       ====================== */
+    .pagination{
+      --gap:.35rem;
+      display:flex;
+      flex-wrap:wrap;
+      gap:var(--gap);
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .page-link{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.3rem;
+      min-width:2.4rem;
+      height:2.4rem;
+      padding:0 .9rem;
+      border-radius:var(--radius-pill);
+      border:1px solid light-dark(var(--line-claro), var(--line-escuro));
+      background:light-dark(#ffffff,#020617);
+      color:inherit;
+      text-decoration:none;
+      font-weight:600;
+      font-size:.9rem;
+      box-shadow:0 6px 18px rgba(15,23,42,.12);
+      transition:
+        background .18s ease,
+        color .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease,
+        transform .1s ease;
+    }
+
+    .page-link:hover{
+      background:light-dark(#eef2ff,#020617);
+      transform:translateY(-1px);
+      box-shadow:0 10px 28px rgba(15,23,42,.25);
+    }
+
+    .page-link:active{
+      transform:translateY(0);
+      box-shadow:0 6px 18px rgba(15,23,42,.18);
+    }
+
+    .page-link:focus-visible{
+      outline:2px solid #93c5fd;
+      outline-offset:2px;
+    }
+
+    .page-item.active .page-link{
+      background:linear-gradient(135deg,#2563eb,#4f46e5);
+      color:#ffffff;
+      border-color:transparent;
+      box-shadow:0 12px 30px rgba(37,99,235,.55);
+      pointer-events:none;
+    }
+
+    .page-item.disabled .page-link{
+      color:light-dark(var(--muted-claro), var(--muted-escuro));
+      background:light-dark(#e5e7eb,#020617);
+      border-style:dashed;
+      opacity:.7;
+      box-shadow:none;
+      pointer-events:none;
+    }
+
+    /* Ellipsis */
+    .ellipsis{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:2.4rem;
+      height:2.4rem;
+      color:light-dark(var(--muted-claro), var(--muted-escuro));
+      font-size:1.1rem;
+    }
+
+    /* Tamanhos */
+    .pagination.sm .page-link{
+      min-width:2.1rem;
+      height:2.1rem;
+      padding:0 .7rem;
+      font-size:.85rem;
+      box-shadow:0 4px 12px rgba(15,23,42,.15);
+    }
+
+    .pagination.lg .page-link{
+      min-width:2.8rem;
+      height:2.8rem;
+      padding:0 1rem;
+      font-size:1.05rem;
+    }
+
+    /* Alinhamentos utilitários */
+    .justify-center{ justify-content:center; }
+    .justify-end{ justify-content:flex-end; }
+
+    /* Ícones de anterior/seguinte com texto escondido em mobile se quiseres adicionar mais tarde */
+    .page-icon{
+      font-size:1rem;
+    }
+
+    /* Nav como “barra de resultados” */
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:.5rem .75rem;
+    }
+
+    .page-info{
+      font-size:.82rem;
+      color:light-dark(var(--muted-claro), var(--muted-escuro));
+    }
+
+    /* Responsivo */
+    @media (max-width:640px){
+      .card{
+        padding:.85rem .8rem .9rem;
+      }
+      nav{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .pagination{
+        width:100%;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" aria-labelledby="titulo">
+    <h1 id="titulo">Exercício 16 — Paginação</h1>
+
+    <!-- Exemplo básico -->
+    <section class="card" aria-labelledby="ex1">
+      <h2 id="ex1">Básico</h2>
+      <nav aria-label="Paginação simples">
+        <span class="page-info">Página <strong>2</strong> de <strong>3</strong></span>
+
+        <ul class="pagination">
+          <li class="page-item disabled" aria-disabled="true">
+            <a class="page-link" href="#" aria-label="Anterior" tabindex="-1">
+              <span class="page-icon" aria-hidden="true">«</span>
+            </a>
+          </li>
+
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 1">1</a>
+          </li>
+
+          <li class="page-item active" aria-current="page">
+            <a class="page-link" href="#" aria-label="Página 2, atual">2</a>
+          </li>
+
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 3">3</a>
+          </li>
+
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Seguinte">
+              <span class="page-icon" aria-hidden="true">»</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- Exemplo com muitas páginas -->
+    <section class="card" aria-labelledby="ex2">
+      <h2 id="ex2">Com elipses e extremos</h2>
+      <nav aria-label="Paginação de resultados">
+        <span class="page-info">A mostrar resultados 91–100 de 200</span>
+
+        <ul class="pagination justify-center">
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Primeiro">
+              ««
+            </a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Anterior">
+              «
+            </a>
+          </li>
+
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 1">1</a>
+          </li>
+          <li aria-hidden="true" class="ellipsis">…</li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 8">8</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 9">9</a>
+          </li>
+
+          <li class="page-item active" aria-current="page">
+            <a class="page-link" href="#" aria-label="Página 10, atual">10</a>
+          </li>
+
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 11">11</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 12">12</a>
+          </li>
+          <li aria-hidden="true" class="ellipsis">…</li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 20">20</a>
+          </li>
+
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Seguinte">
+              »
+            </a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Último">
+              »»
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- Variações de tamanho e alinhamento -->
+    <section class="card" aria-labelledby="ex3">
+      <h2 id="ex3">Tamanhos e alinhamento</h2>
+
+      <nav aria-label="Paginação pequena">
+        <span class="page-info">Página 1 de 2</span>
+        <ul class="pagination sm">
+          <li class="page-item disabled" aria-disabled="true">
+            <a class="page-link" href="#" aria-label="Anterior">«</a>
+          </li>
+          <li class="page-item active" aria-current="page">
+            <a class="page-link" href="#" aria-label="Página 1, atual">1</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 2">2</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Seguinte">»</a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Paginação grande e à direita" style="margin-top:.6rem;">
+        <span class="page-info">Página 5 de 10</span>
+        <ul class="pagination lg justify-end">
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Anterior">«</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 4">4</a>
+          </li>
+          <li class="page-item active" aria-current="page">
+            <a class="page-link" href="#" aria-label="Página 5, atual">5</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Ir para página 6">6</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Seguinte">»</a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+
+  </main>
+</body>
+</html>

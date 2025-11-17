@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exercício 15 — Navs & Tabs (Details/Summary)</title>
+  <style>
+    :root{
+      --font:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+      --ink:#0b1220; --muted:#6b7280; --bg:#f6f7f9; --card:#ffffff;
+      --line:#e5e7eb; --accent:#0d6efd; --radius:.6rem;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --ink:#e5e7eb; --muted:#a1a1aa; --bg:#0b1220; --card:#0f172a; --line:#334155; }
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+      display:grid; place-items:center; padding:1.25rem;
+    }
+
+    .wrap{
+      width:min(1000px,100%); background:var(--card); border:1px solid var(--line);
+      border-radius:1rem; padding:1rem; box-shadow:0 12px 36px rgba(0,0,0,.08);
+    }
+    h1{ margin:.25rem 0 1rem; font-size:1.25rem; }
+    .muted{ color:var(--muted); }
+
+    /* ==============================
+       Grelha base das tabs
+       ============================== */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(160px, 1fr));
+      grid-template-rows:auto 1fr;
+      gap:0;
+      border:1px solid var(--line);
+      border-radius:.7rem;
+      background:linear-gradient(to bottom, color-mix(in oklab, var(--card) 95%, var(--line)), var(--card));
+      overflow:hidden;
+    }
+
+    /* Cada details ocupa toda a área (duas linhas).
+       O summary de cada details posiciona-se pela coluna usando attr(). */
+    details{
+      display:grid;
+      grid-template-columns:subgrid;
+      grid-template-rows:subgrid;
+      grid-column:1 / -1;
+      grid-row:1 / span 2;
+      border-bottom:1px solid var(--line);
+      position:relative;
+    }
+
+    /* Fallback para browsers sem subgrid */
+    @supports not (grid-template-columns: subgrid){
+      details{ grid-template-columns:repeat(3, minmax(160px, 1fr)); grid-template-rows:auto 1fr; }
+    }
+
+    summary{
+      /* Atribuímos a coluna via attr() */
+      --tab-order: attr(data-tab-order type(<integer>));
+      grid-column: var(--tab-order) / span 1;
+      grid-row:1;
+      display:grid; place-items:center start;
+      padding: .9rem 1rem;
+      font-weight:600;
+      cursor:pointer;
+      user-select:none;
+      border-right:1px solid var(--line);
+      background:linear-gradient(to bottom, color-mix(in oklab, var(--card) 85%, var(--line)), var(--card));
+      position:relative;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+
+    /* Estado aberto: aspeto de aba ativa */
+    details[open] :is(summary){
+      color:var(--accent);
+      background:var(--card);
+      border-bottom-color:transparent;
+      z-index:1;
+      box-shadow:inset 0 -2px 0 var(--card), 0 1px 0 rgba(0,0,0,.02);
+    }
+    /* Barra ativa no fundo da tab */
+    details[open] summary::after{
+      content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--accent);
+    }
+
+    /* Conteúdo da tab usando ::details-content */
+    details::details-content{
+      grid-column:1 / -1;
+      grid-row:2;
+      padding:1rem;
+      background:var(--card);
+      line-height:1.6;
+    }
+    details:not([open])::details-content{ display:none; }
+
+    /* Estados e acessibilidade */
+    summary:focus-visible{
+      outline:3px solid color-mix(in oklab, var(--accent) 35%, transparent);
+      outline-offset:-3px;
+    }
+
+    /* Variação: tabs desativadas */
+    .disabled > summary{ color:var(--muted); pointer-events:none; }
+
+    /* Layout responsivo: empilha tabs se espaço for estreito */
+    @media (max-width:700px){
+      .grid{ grid-template-columns:1fr; grid-template-rows: auto auto; }
+      summary{ grid-column:1; text-align:left; border-right:none; border-bottom:1px solid var(--line); }
+    }
+
+    /* Conteúdo de exemplo */
+    .prose p{ margin:.5rem 0; }
+    .list{ display:grid; gap:.35rem; padding-left:1.25rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap" aria-labelledby="titulo">
+    <h1 id="titulo">Exercício 15 — Navs & Tabs</h1>
+    <p class="muted" style="margin-top:-.5rem">Tabs sem JavaScript com <code>&lt;details&gt;/&lt;summary&gt;</code>, <code>attr()</code>, <code>grid</code>/<code>subgrid</code>, <code>:is()</code> e <code>::details-content</code>.</p>
+
+    <section class="grid" role="tablist" aria-label="Exemplo de tabs">
+      <!-- Tab 1 -->
+      <details name="tabs" open>
+        <summary data-tab-order="1" role="tab" aria-selected="true">Introdução</summary>
+        <div class="prose" role="tabpanel">
+          <p>Este componente implementa tabs acessíveis com HTML nativo. O foco e o estado aberto são geridos pelo browser.</p>
+          <ul class="list">
+            <li>Sem JS</li>
+            <li>Layout com <strong>grid</strong> e <strong>subgrid</strong></li>
+            <li>Posicionamento via <code>attr(data-tab-order)</code></li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Tab 2 -->
+      <details name="tabs">
+        <summary data-tab-order="2" role="tab" aria-selected="false">Detalhes</summary>
+        <div class="prose" role="tabpanel">
+          <p>O conteúdo é apresentado através de <code>::details-content</code>, permitindo esconder/mostrar sem scripts.</p>
+          <p>O separador ativo recebe estilos via <code>details[open] :is(summary)</code>.</p>
+        </div>
+      </details>
+
+      <!-- Tab 3 -->
+      <details name="tabs">
+        <summary data-tab-order="3" role="tab" aria-selected="false">Configurações</summary>
+        <div class="prose" role="tabpanel">
+          <p>Esta tab demonstra uma lista configurável:</p>
+          <ul class="list">
+            <li>Aparência: clara/escura</li>
+            <li>Foco visível</li>
+            <li>Responsivo em &lt; 700px</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- Exemplo com uma tab desativada -->
+    <section class="grid" aria-label="Tabs com item desativado" style="margin-top:1rem;">
+      <details name="tabs2" open>
+        <summary data-tab-order="1">Ativos</summary>
+        <div class="prose"><p>Conteúdo disponível.</p></div>
+      </details>
+      <details class="disabled" name="tabs2">
+        <summary data-tab-order="2">Desativado</summary>
+        <div class="prose"><p>Não interativo.</p></div>
+      </details>
+      <details name="tabs2">
+        <summary data-tab-order="3">Registos</summary>
+        <div class="prose"><p>Histórico e auditoria.</p></div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

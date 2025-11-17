@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paleta de cores — Portal Universitário</title>
+
+  <style>
+    :root{
+      --font:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+
+      /* Cores principais do portal */
+      --cor-primaria:#2563eb;
+      --cor-secundaria:#4b5563;
+      --cor-sucesso:#16a34a;
+      --cor-perigo:#ef4444;
+      --cor-aviso:#eab308;
+      --cor-info:#0ea5e9;
+      --cor-claro:#f9fafb;
+      --cor-escuro:#020617;
+
+      --bg-claro:#e5f0ff;
+      --bg-grad-claro:radial-gradient(circle at top, #eef2ff 0, #e5f0ff 40%, #ffffff 90%);
+      --bg-escuro:#020617;
+      --bg-grad-escuro:radial-gradient(circle at top, #111827 0, #020617 55%);
+
+      --ink-claro:#020617;
+      --ink-escuro:#e5e7eb;
+
+      --radius-card:18px;
+      --shadow-card:0 18px 50px rgba(15,23,42,.22);
+    }
+
+    @media (prefers-color-scheme: dark){
+      :root{
+        color-scheme: dark;
+      }
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:light-dark(var(--bg-grad-claro), var(--bg-grad-escuro));
+      color:light-dark(var(--ink-claro), var(--ink-escuro));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:1.75rem 1.25rem;
+    }
+
+    .wrap{
+      width:min(780px,100%);
+      background:light-dark(#ffffff,#020617);
+      border-radius:var(--radius-card);
+      border:1px solid light-dark(#e2e8f0,#1f2937);
+      box-shadow:var(--shadow-card);
+      padding:1.75rem 1.6rem 1.9rem;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .wrap::before{
+      content:"";
+      position:absolute;
+      inset-inline:0;
+      top:0;
+      height:4px;
+      background:linear-gradient(90deg,#1d4ed8,#4f46e5,#14b8a6);
+    }
+
+    h1{
+      margin:.1rem 0 1rem;
+      font-size:1.3rem;
+      letter-spacing:.02em;
+    }
+
+    .muted{
+      margin:0 0 1.1rem;
+      font-size:.93rem;
+      color:light-dark(#64748b,#9ca3af);
+    }
+
+    /* Paleta */
+    .palette{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:.7rem .9rem;
+    }
+
+    .swatch{
+      border-radius:.9rem;
+      padding:.65rem .95rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:.5rem;
+      font-size:.9rem;
+      font-weight:500;
+      color:#ffffff;
+      box-shadow:0 10px 26px rgba(15,23,42,.22);
+    }
+
+    .swatch-label{
+      display:flex;
+      flex-direction:column;
+      gap:.1rem;
+    }
+
+    .swatch-label span.sub{
+      font-size:.75rem;
+      opacity:.9;
+    }
+
+    .swatch-code{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+      font-size:.78rem;
+      opacity:.95;
+    }
+
+    .swatch-primario{ background:var(--cor-primaria); }
+    .swatch-secundario{ background:var(--cor-secundaria); }
+    .swatch-sucesso{ background:var(--cor-sucesso); }
+    .swatch-perigo{ background:var(--cor-perigo); }
+    .swatch-aviso{ background:var(--cor-aviso); color:#1f2937; }
+    .swatch-info{ background:var(--cor-info); }
+    .swatch-claro{
+      background:var(--cor-claro);
+      color:#111827;
+      box-shadow:0 4px 14px rgba(148,163,184,.5);
+    }
+    .swatch-escuro{ background:var(--cor-escuro); }
+
+    /* Utilitários de botão (se quiseres reutilizar como .btn-*) */
+    .btn-primary   { background-color:var(--cor-primaria); }
+    .btn-secondary { background-color:var(--cor-secundaria); }
+    .btn-success   { background-color:var(--cor-sucesso); }
+    .btn-danger    { background-color:var(--cor-perigo); }
+    .btn-warning   { background-color:var(--cor-aviso); color:#1f2937; }
+    .btn-info      { background-color:var(--cor-info); }
+    .btn-light     { background-color:var(--cor-claro); color:#111827; }
+    .btn-dark      { background-color:var(--cor-escuro); }
+  </style>
+</head>
+<body>
+  <main class="wrap" aria-labelledby="titulo">
+    <h1 id="titulo">Paleta de cores</h1>
+    <p class="muted">
+      Cores base utilizadas no portal académico. Podem ser aplicadas em botões, alertas, etiquetas ou
+      elementos de navegação para manter uma identidade visual consistente.
+    </p>
+
+    <section class="palette" aria-label="Exemplos de cores">
+      <div class="swatch swatch-primario">
+        <div class="swatch-label">
+          <span>Primário</span>
+          <span class="sub">Ações principais</span>
+        </div>
+        <span class="swatch-code">#2563EB</span>
+      </div>
+
+      <div class="swatch swatch-secundario">
+        <div class="swatch-label">
+          <span>Secundário</span>
+          <span class="sub">Apoio / filtros</span>
+        </div>
+        <span class="swatch-code">#4B5563</span>
+      </div>
+
+      <div class="swatch swatch-sucesso">
+        <div class="swatch-label">
+          <span>Sucesso</span>
+          <span class="sub">Operação concluída</span>
+        </div>
+        <span class="swatch-code">#16A34A</span>
+      </div>
+
+      <div class="swatch swatch-perigo">
+        <div class="swatch-label">
+          <span>Perigo</span>
+          <span class="sub">Erros / remoção</span>
+        </div>
+        <span class="swatch-code">#EF4444</span>
+      </div>
+
+      <div class="swatch swatch-aviso">
+        <div class="swatch-label">
+          <span>Aviso</span>
+          <span class="sub">Atenção do utilizador</span>
+        </div>
+        <span class="swatch-code">#EAB308</span>
+      </div>
+
+      <div class="swatch swatch-info">
+        <div class="swatch-label">
+          <span>Informações</span>
+          <span class="sub">Mensagens neutras</span>
+        </div>
+        <span class="swatch-code">#0EA5E9</span>
+      </div>
+
+      <div class="swatch swatch-claro">
+        <div class="swatch-label">
+          <span>Claro</span>
+          <span class="sub">Fundo / cartões</span>
+        </div>
+        <span class="swatch-code">#F9FAFB</span>
+      </div>
+
+      <div class="swatch swatch-escuro">
+        <div class="swatch-label">
+          <span>Escuro</span>
+          <span class="sub">Cabeçalhos / rodapé</span>
+        </div>
+        <span class="swatch-code">#020617</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

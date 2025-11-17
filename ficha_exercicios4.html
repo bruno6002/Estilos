@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exercício 6 — Badge (Anchor Positioning)</title>
+
+  <style>
+    :root{
+      --cor-primaria: #1d4ed8;
+      --cor-primaria-hover: #1e40af;
+      --cor-danger: #ef4444;
+      --cor-danger-borda: #b91c1c;
+      --bg: #e5f0ff;
+      --texto: #ffffff;
+      --radius-pill: 9999px;
+      --pad-btn: .65rem 1.5rem;
+      --font: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+    }
+
+    body{
+      font-family: var(--font);
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at top, #eef2ff 0, #e5f0ff 45%, #ffffff 100%);
+    }
+
+    /* Botão base, pensado para portal académico */
+    .btn{
+      appearance: none;
+      border: 0;
+      background: linear-gradient(135deg, var(--cor-primaria), #2563eb);
+      color: var(--texto);
+      padding: var(--pad-btn);
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: .95rem;
+      letter-spacing: .02em;
+      position: relative;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      box-shadow:
+        0 14px 35px rgba(37,99,235,.45),
+        0 0 0 1px rgba(15,23,42,.05);
+      transition:
+        background .2s ease,
+        transform .15s ease,
+        box-shadow .2s ease;
+    }
+
+    .btn::before{
+      /* pequeno ícone de envelope desenhado em CSS */
+      content: "";
+      inline-size: 16px;
+      block-size: 12px;
+      border-radius: 3px;
+      border: 2px solid rgba(239,246,255,.95);
+      border-top-color: transparent;
+      position: relative;
+      box-shadow: 0 0 0 1px rgba(15,23,42,.1) inset;
+      background:
+        linear-gradient(135deg, rgba(239,246,255,.3), rgba(191,219,254,.1));
+      clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+      );
+    }
+
+    .btn:hover{
+      background: linear-gradient(135deg, var(--cor-primaria-hover), #1d4ed8);
+      transform: translateY(-1px);
+      box-shadow:
+        0 18px 40px rgba(37,99,235,.55),
+        0 0 0 1px rgba(15,23,42,.05);
+    }
+
+    .btn:active{
+      transform: translateY(0);
+      box-shadow:
+        0 10px 22px rgba(37,99,235,.5),
+        0 0 0 1px rgba(15,23,42,.08);
+    }
+
+    .btn:focus-visible{
+      outline: 3px solid #bfdbfe;
+      outline-offset: 3px;
+    }
+
+    /* Visually hidden para acessibilidade */
+    .visually-hidden{
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Anchor positioning */
+    .anchor-button{
+      anchor-name: --inbox-button;
+    }
+
+    .anchor-badge{
+      position: absolute;
+      /* posicionar relativo à âncora declarada no botão */
+      top:  anchor(--inbox-button top);
+      left: anchor(--inbox-button right);
+      translate: -40% -45%;
+      background: radial-gradient(circle at 30% 20%, #fecaca 0, var(--cor-danger) 55%, #991b1b 100%);
+      color: #fff;
+      border-radius: var(--radius-pill);
+      font-size: .72rem;
+      line-height: 1;
+      padding: .36rem .55rem;
+      min-width: 1.6rem;
+      text-align: center;
+      box-shadow:
+        0 8px 15px rgba(220,38,38,.55),
+        0 0 0 1px rgba(248,250,252,.65);
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--cor-danger-borda);
+      font-weight: 700;
+      letter-spacing: .02em;
+      animation: pulso 1.2s ease-out infinite alternate;
+    }
+
+    /* Animação suave para chamar atenção sem ser agressivo */
+    @keyframes pulso{
+      from{
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 rgba(248,113,113,0));
+      }
+      to{
+        transform: scale(1.04);
+        filter: drop-shadow(0 0 8px rgba(248,113,113,.7));
+      }
+    }
+
+    /* Fallback simples para browsers sem anchor() */
+    @supports not (top: anchor(--inbox-button top)){
+      .anchor-badge{
+        top: 0;
+        right: 0;
+        left: auto;
+        translate: 40% -45%;
+      }
+      .btn{
+        position: relative;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="btn anchor-button" aria-describedby="badge-desc">
+    Inbox
+    <span class="anchor-badge" aria-hidden="true">99+</span>
+    <span id="badge-desc" class="visually-hidden">novas mensagens não lidas</span>
+  </button>
+</body>
+</html>

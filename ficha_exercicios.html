@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tema claro/escuro só com CSS</title>
+
+  <style>
+    /* Estado por defeito: segue o sistema */
+    :root {
+      color-scheme: light dark;
+    }
+
+    /* Paleta reativa a color-scheme usando light-dark() */
+    .app {
+      --bg: light-dark(#e5f0ff, #020617);
+      --bg-grad: light-dark(
+              radial-gradient(circle at top, #eef2ff 0, #e5f0ff 40%, #ffffff 85%),
+              radial-gradient(circle at top, #0b1120 0, #020617 55%)
+      );
+      --card: light-dark(#ffffff, #020617);
+      --card-border: light-dark(#d0d7e2, #1f2933);
+      --text: light-dark(#020617, #e5e7eb);
+      --muted: light-dark(#4b5563, #9ca3af);
+      --accent: light-dark(#1d4ed8, #60a5fa);
+      --accent-soft: light-dark(#dbeafe, #1e293b);
+
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-grad);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .card {
+      max-width: 780px;
+      width: min(100%, 780px);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.75rem 2rem 1.9rem;
+      box-shadow: light-dark(
+              0 18px 40px rgba(15, 23, 42, 0.16),
+              0 20px 45px rgba(0, 0, 0, 0.7)
+      );
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* faixa superior “institucional” */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1d4ed8, #4f46e5, #16a3b8);
+    }
+
+    .row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .heading h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+      letter-spacing: 0.02em;
+    }
+
+    .heading span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.65rem;
+    }
+
+    p {
+      margin: 0 0 0.4rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.9rem;
+      padding: 0.1rem 0.25rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Wrapper lógico para seletores irmãos */
+    .forcar {
+      display: contents;
+    }
+
+    /* Controlo sem JS: checkbox força o color-scheme do contentor */
+    #toggle:checked ~ .app {
+      color-scheme: dark;
+    }  /* força escuro */
+
+    #toggle:not(:checked) ~ .app {
+      color-scheme: light;
+    } /* força claro */
+
+    /* Botão de alternância – estilo institucional, fixo no canto superior direito */
+    .switch {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      inline-size: 64px;
+      block-size: 34px;
+      background: light-dark(#e5edff, #0b1120);
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid light-dark(#c7d2fe, #1f2937);
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+      z-index: 20;
+    }
+
+    .switch::before {
+      /* rótulo "Tema" */
+      content: "Tema";
+      position: absolute;
+      right: 100%;
+      margin-right: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: light-dark(#1f2937, #e5e7eb);
+      white-space: nowrap;
+    }
+
+    .switch::after {
+      content: "☀";
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 999px;
+      background: light-dark(#ffffff, #facc15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: light-dark(#f97316, #1f2937);
+      transform: translateX(0);
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
+    }
+
+    .switch:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.4);
+    }
+
+    #toggle:checked + label.switch::after {
+      transform: translateX(26px);
+      content: "🌙";
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    /* Acessibilidade do checkbox escondido */
+    #toggle {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    #toggle:focus-visible + .switch {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 640px) {
+      .app {
+        padding: 1.75rem 1rem;
+      }
+
+      .card {
+        padding: 1.4rem 1.2rem 1.5rem;
+        border-radius: 16px;
+      }
+
+      .row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .switch {
+        top: 0.75rem;
+        right: 0.75rem;
+        inline-size: 58px;
+        block-size: 32px;
+      }
+
+      .switch::before {
+        display: none; /* poupar espaço em ecrãs pequenos */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Wrapper “forcar” permite selecionar irmãos com ~ -->
+  <div class="forcar">
+    <!-- Controlo: alterna claro/escuro sem JS -->
+    <input id="toggle" type="checkbox" aria-label="Alternar tema" />
+    <label class="switch" for="toggle" title="Alternar tema"></label>
+
+    <main class="app">
+      <section class="card">
+        <div class="row">
+          <div class="heading">
+            <h1>Alternar entre tema claro/escuro</h1>
+            <span>Portal Académico · Universidade Exemplo</span>
+          </div>
+        </div>
+
+        <p class="muted">
+          Este exemplo utiliza <code>color-scheme</code> e <code>light-dark()</code> para adaptar cores ao tema.
+          O interruptor no canto superior direito força o esquema claro ou escuro.
+        </p>
+
+        <p>
+          Use este padrão em páginas do portal para garantir legibilidade, consistência visual e boa acessibilidade
+          em diferentes ambientes de luz. Os controlos nativos do navegador também respeitam o tema atual quando
+          <code>color-scheme</code> é aplicado.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fallback opcional para navegadores sem light-dark(): segue o sistema -->
+  <style>
+    @supports not (color: light-dark(white, black)) {
+      :root {
+        color-scheme: light dark;
+      }
+
+      #toggle:not(:checked) ~ .app {
+        background: #e5f0ff;
+        color: #020617;
+      }
+
+      #toggle:checked ~ .app {
+        background: #020617;
+        color: #e5e7eb;
+      }
+
+      .app .card {
+        background: #ffffff10;
+        border-color: #94a3b8;
+      }
+    }
+  </style>
+</body>
+</html>

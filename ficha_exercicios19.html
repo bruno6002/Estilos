@@ -1,0 +1,104 @@
+<button id="info-opener" popovertarget="info" class="info-icon">
+    informação
+</button>
+
+<div id="info" popover class="info-tooltip forma">
+    Lorem ipsum dolor sit amet
+</div>
+
+<style>
+    :root {
+        --roxo: #6d28d9;
+        --roxo-claro: #a855f7;
+        --borda-amarela: #facc15;
+        --cinza-botao: #f9fafb;
+        --texto: #111827;
+    }
+
+    body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        padding: 2rem;
+    }
+
+    /* Botão “informação” em forma de cápsula */
+    #info-opener {
+        anchor-name: --info-opener;
+        border-radius: 999px;
+        border: 2px solid var(--borda-amarela);
+        background: var(--cinza-botao);
+        padding: 0.45rem 1.1rem;
+        font-size: 0.85rem;
+        color: var(--texto);
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    #info-opener::before {
+        content: "i";
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--borda-amarela);
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: var(--texto);
+    }
+
+    #info-opener:hover {
+        background: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+    }
+
+    #info-opener:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Tooltip ancorado ao botão */
+    #info {
+        margin: 0;
+        position: absolute;
+        position-anchor: --info-opener;
+        position-area: right;
+        position-try-fallbacks: right, left;
+    }
+
+    .info-tooltip[popover] {
+        background: linear-gradient(90deg, var(--roxo), var(--roxo-claro));
+        color: #ffffff;
+        padding: 0.55rem 1.1rem;
+        border: none;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        box-shadow: 0 10px 25px rgba(88, 28, 135, 0.45);
+        max-width: 260px;
+        white-space: nowrap;
+    }
+
+    /* Remove o fundo escurecido default do popover */
+    .info-tooltip::backdrop {
+        background: transparent;
+    }
+
+    /* Forma com “seta” colada ao botão */
+    .forma {
+        padding-left: 0.9rem;
+        clip-path: polygon(
+            100% 0%,
+            100% 100%,
+            10px 100%,
+            10px calc(50% + 6px),
+            0% 50%,
+            10px calc(50% - 6px),
+            10px 0%
+        );
+    }
+</style>

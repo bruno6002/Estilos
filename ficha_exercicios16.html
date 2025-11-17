@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exercício 17 — Progress</title>
+  <style>
+    :root{
+      --font:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+      --bg:#f6f7f9; --card:#ffffff; --ink:#0b1220; --muted:#6b7280;
+      --accent:#0d6efd; --ok:#16a34a; --warn:#f59e0b; --err:#dc2626;
+      --line:#e5e7eb; --radius:.6rem; --shadow:0 10px 30px rgba(0,0,0,.08);
+      --ring:0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0b1220; --card:#0f172a; --ink:#e5e7eb; --muted:#a1a1aa; --line:#334155; }
+    }
+
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+      display:grid; place-items:center; padding:1.25rem;
+    }
+
+    .wrap{
+      width:min(900px,100%); background:var(--card); border:1px solid var(--line);
+      border-radius:1rem; box-shadow:var(--shadow);
+      padding:1.25rem clamp(1rem,2vw,1.6rem);
+    }
+    h1{ margin:.25rem 0 1rem; font-size:1.25rem }
+    .muted{ color:var(--muted) }
+
+    /* =========================
+       Componente <progress>
+       ========================= */
+    .field{ margin:.85rem 0 }
+    .label-row{
+      display:flex; justify-content:space-between; align-items:baseline; gap:.75rem;
+      margin-bottom:.35rem; font-weight:600;
+    }
+    .value{ color:var(--muted); font-weight:600; font-variant-numeric:tabular-nums; }
+
+    progress{
+      width:100%;
+      height:14px;
+      border:0;
+      border-radius:999px;
+      background:transparent;
+      accent-color: var(--accent); /* fallback moderno */
+    }
+    /* Barra base */
+    progress::-webkit-progress-bar{
+      background:color-mix(in oklab, var(--card) 85%, var(--line));
+      border-radius:999px;
+      overflow:hidden;
+    }
+    /* Valor preenchido */
+    progress::-webkit-progress-value{
+      background:var(--accent);
+      border-radius:999px;
+    }
+    progress::-moz-progress-bar{
+      background:var(--accent);
+      border-radius:999px;
+    }
+
+    /* Tamanhos */
+    .sm progress{ height:10px }
+    .lg progress{ height:18px }
+
+    /* Cores semânticas via classe */
+    .ok progress::-webkit-progress-value,
+    .ok progress::-moz-progress-bar{ background:var(--ok) }
+    .warn progress::-webkit-progress-value,
+    .warn progress::-moz-progress-bar{ background:var(--warn) }
+    .err progress::-webkit-progress-value,
+    .err progress::-moz-progress-bar{ background:var(--err) }
+
+    /* Listras animadas (apenas quando ativo) */
+    .striped progress::-webkit-progress-value{
+      background-image: repeating-linear-gradient(45deg, #ffffff33 0 10px, #00000022 10px 20px);
+      background-size: 30px 30px;
+      animation: move 1s linear infinite;
+    }
+    .striped.ok   progress::-webkit-progress-value{ background-color:var(--ok) }
+    .striped.warn progress::-webkit-progress-value{ background-color:var(--warn) }
+    .striped.err  progress::-webkit-progress-value{ background-color:var(--err) }
+    @keyframes move{ to{ background-position:30px 0 } }
+    /* Firefox aproximação */
+    .striped progress::-moz-progress-bar{
+      background-image: repeating-linear-gradient(45deg, #ffffff33 0 10px, #00000022 10px 20px);
+      animation: move 1s linear infinite;
+    }
+
+    /* Estado indeterminado: estilo de “marquee” */
+    .indeterminate progress{
+      position:relative; overflow:hidden; background:transparent;
+    }
+    .indeterminate progress::-webkit-progress-bar{
+      background:color-mix(in oklab, var(--card) 85%, var(--line));
+    }
+    .indeterminate .marquee{
+      position:relative; height:14px; width:100%; border-radius:999px;
+      overflow:hidden; background:color-mix(in oklab, var(--card) 85%, var(--line));
+    }
+    .indeterminate .marquee::before{
+      content:""; position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, transparent 0 20%, color-mix(in oklab, var(--accent) 35%, transparent) 20% 40%, var(--accent) 40% 60%, color-mix(in oklab, var(--accent) 35%, transparent) 60% 80%, transparent 80% 100%);
+      transform:translateX(-100%);
+      animation: sweep 1.2s linear infinite;
+    }
+    @keyframes sweep{ to{ transform:translateX(100%) } }
+
+    .card{ border:1px solid var(--line); border-radius:.75rem; padding:1rem; background:color-mix(in oklab, var(--card) 94%, var(--line)); }
+  </style>
+</head>
+<body>
+  <main class="wrap" aria-labelledby="titulo">
+    <h1 id="titulo">Exercício 17 — Progress</h1>
+
+    <!-- Exemplo do enunciado -->
+    <section class="card" aria-labelledby="ex1">
+      <div class="label-row">
+        <label id="file-label" for="file">Progresso de ficheiro</label>
+        <span class="value" aria-live="polite">70%</span>
+      </div>
+      <progress id="file" max="100" value="70" aria-labelledby="file-label">70%</progress>
+    </section>
+
+    <!-- Variações semânticas e tamanhos -->
+    <section class="card" aria-labelledby="ex2" style="margin-top:1rem;">
+      <h2 id="ex2" class="muted" style="margin:0 0 .75rem; font-size:1rem;">Tamanhos e estados</h2>
+
+      <div class="field sm ok">
+        <div class="label-row"><label for="ok">Upload</label><span class="value">35%</span></div>
+        <progress id="ok" max="100" value="35">35%</progress>
+      </div>
+
+      <div class="field warn striped">
+        <div class="label-row"><label for="warn">Processamento</label><span class="value">62%</span></div>
+        <progress id="warn" max="100" value="62">62%</progress>
+      </div>
+
+      <div class="field lg err striped">
+        <div class="label-row"><label for="err">Falhas recuperáveis</label><span class="value">12%</span></div>
+        <progress id="err" max="100" value="12">12%</progress>
+      </div>
+    </section>
+
+    <!-- Indeterminado (sem value) -->
+    <section class="card indeterminate" aria-labelledby="ex3" style="margin-top:1rem;">
+      <h2 id="ex3" class="muted" style="margin:0 0 .75rem; font-size:1rem;">Indeterminado</h2>
+      <p class="muted" style="margin-top:-.25rem">Sem valor definido no <code>&lt;progress&gt;</code>. Indicador animado apenas com CSS.</p>
+
+      <!-- Nota: alguns browsers mostram barra nativa animada quando <progress> não tem value.
+           Para consistência visual, mostramos uma “marquee” custom. -->
+      <div class="marquee" role="progressbar" aria-label="A carregar" aria-valuemin="0" aria-valuemax="100" aria-valuetext="A carregar…"></div>
+    </section>
+
+    <p class="muted" style="margin-top:1rem">
+      O componente usa o nativo <code>&lt;progress&gt;</code>, <code>accent-color</code> e pseudo-elementos
+      (<code>::-webkit-progress-*</code>, <code>::-moz-progress-bar</code>) para estilizar, além de versões
+      listradas e indeterminadas sem JavaScript.
+    </p>
+  </main>
+</body>
+</html>

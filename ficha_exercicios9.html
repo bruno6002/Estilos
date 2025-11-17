@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exercício 11 — Formulários</title>
+  <style>
+    :root{
+      --font: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --ink:#0b1220;
+      --muted:#6b7280;
+      --accent:#0d6efd;
+      --ring: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent);
+      --ok:#16a34a;
+      --err:#dc2626;
+      --outline:#e5e7eb;
+      --radius:.6rem;
+      --shadow:0 12px 36px rgba(0,0,0,.08);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0b1220; --card:#0f172a; --ink:#e5e7eb; --muted:#a1a1aa;
+        --outline:#334155;
+      }
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:var(--bg);
+      color:var(--ink);
+      display:grid;
+      place-items:center;
+      padding:1.25rem;
+    }
+
+    .wrap{
+      width:min(980px,100%);
+      background:var(--card);
+      border:1px solid var(--outline);
+      border-radius:1rem;
+      box-shadow:var(--shadow);
+      padding:1.25rem clamp(1rem,2vw,1.75rem);
+    }
+    h1{ margin:.25rem 0 1rem; font-size:1.25rem; }
+
+    /* ===================================
+       Form primitives
+       =================================== */
+    form{
+      display:grid;
+      gap:1rem;
+    }
+
+    .row{
+      display:grid;
+      gap:1rem;
+    }
+    @media (min-width: 720px){
+      .row.cols-2{ grid-template-columns:1fr 1fr; }
+      .row.cols-3{ grid-template-columns:repeat(3, 1fr); }
+    }
+
+    .form-label{
+      display:inline-block;
+      font-weight:600;
+      margin-bottom:.35rem;
+    }
+
+    .form-control, .form-select, .form-check-input{
+      font:inherit;
+      color:inherit;
+    }
+
+    .form-control, .form-select{
+      width:100%;
+      padding:.6rem .75rem;
+      border:1px solid var(--outline);
+      border-radius:var(--radius);
+      background:#fff;
+      outline:0;
+      transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    .form-control::placeholder{ color:var(--muted); }
+    .form-control:focus, .form-select:focus{
+      box-shadow:var(--ring);
+      border-color:color-mix(in oklab, var(--accent) 40%, var(--outline));
+    }
+
+    /* estados HTML5 */
+    .form-control:required:invalid, .form-select:required:invalid{
+      border-color:color-mix(in oklab, var(--err) 45%, var(--outline));
+    }
+    .form-control:valid, .form-select:valid{
+      border-color:color-mix(in oklab, var(--ok) 45%, var(--outline));
+    }
+
+    .help{
+      font-size:.875rem;
+      color:var(--muted);
+      margin-top:.35rem;
+    }
+
+    /* checkbox */
+    .form-check{
+      display:flex; align-items:start; gap:.6rem;
+    }
+    .form-check-input{
+      width:1.1rem; height:1.1rem; margin-top:.15rem;
+      border:1px solid var(--outline);
+      border-radius:.25rem;
+      appearance:none;
+      background:#fff;
+      display:grid; place-items:center;
+      outline:0;
+    }
+    .form-check-input:focus{ box-shadow:var(--ring); }
+    .form-check-input:checked{
+      background:var(--accent);
+      border-color:var(--accent);
+    }
+    .form-check-input:checked::after{
+      content:"";
+      width:.55rem; height:.55rem;
+      border:2px solid #fff; border-top:0; border-left:0;
+      transform:rotate(45deg) translate(-1px,-1px);
+      display:block;
+    }
+
+    /* botão */
+    .btn{
+      appearance:none; cursor:pointer;
+      display:inline-grid; place-items:center;
+      padding:.7rem 1.1rem;
+      font-weight:600;
+      border-radius:.65rem;
+      border:1px solid transparent;
+      color:#fff; background:var(--accent);
+      transition:transform .06s ease, box-shadow .06s ease, background-color .15s ease;
+    }
+    .btn:hover{ transform:translateY(-1px); }
+    .btn:active{ transform:none; }
+    .btn:focus-visible{ box-shadow:var(--ring); }
+
+    /* grupo inline pequeno */
+    .inline{ display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <main class="wrap" aria-labelledby="titulo">
+    <h1 id="titulo">Exercício 11 — Formulários</h1>
+
+    <form action="#" method="post" novalidate>
+      <!-- Linha 1 -->
+      <div class="row cols-2">
+        <div>
+          <label for="inputEmail4" class="form-label">Email</label>
+          <input type="email" class="form-control" id="inputEmail4" name="email"
+                 placeholder="nome@exemplo.com" autocomplete="email" required />
+          <p class="help">Usaremos este email para confirmar a conta.</p>
+        </div>
+        <div>
+          <label for="inputPassword4" class="form-label">Password</label>
+          <input type="password" class="form-control" id="inputPassword4" name="password"
+                 minlength="8" autocomplete="new-password" required />
+          <p class="help">Mínimo 8 caracteres.</p>
+        </div>
+      </div>
+
+      <!-- Linha 2 -->
+      <div>
+        <label for="inputAddress" class="form-label">Morada</label>
+        <input type="text" class="form-control" id="inputAddress" name="address"
+               placeholder="Rua Exemplo, 1234" required />
+      </div>
+
+      <!-- Linha 3 -->
+      <div class="row cols-3">
+        <div>
+          <label for="inputCity" class="form-label">Cidade</label>
+          <input type="text" class="form-control" id="inputCity" name="city" required />
+        </div>
+        <div>
+          <label for="inputState" class="form-label">Distrito/Estado</label>
+          <select id="inputState" class="form-select" name="state" required>
+            <option value="" selected disabled>Escolha...</option>
+            <option>Lisboa</option>
+            <option>Porto</option>
+            <option>Braga</option>
+            <option>Coimbra</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div>
+          <label for="inputZip" class="form-label">Código Postal</label>
+          <input type="text" class="form-control" id="inputZip" name="zip"
+                 inputmode="numeric" pattern="[0-9]{4}-?[0-9]{3}" placeholder="0000-000" required />
+        </div>
+      </div>
+
+      <!-- Linha 4 -->
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="gridCheck" name="profile_ok" required />
+        <label class="form-check-label" for="gridCheck">
+          Confira o meu perfil
+          <span class="help" style="display:block;">Confirma que os dados estão corretos.</span>
+        </label>
+      </div>
+
+      <!-- Linha 5: extras opcionais -->
+      <div class="inline" aria-label="Preferências">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="news" name="newsletter" />
+          <label class="form-check-label" for="news">Receber newsletter</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="terms" name="terms" required />
+          <label class="form-check-label" for="terms">Aceito os termos</label>
+        </div>
+      </div>
+
+      <div class="inline" style="justify-content:flex-end; margin-top:.5rem;">
+        <button type="reset" class="btn" style="background:#6b7280;">Limpar</button>
+        <button type="submit" class="btn">Submeter</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
